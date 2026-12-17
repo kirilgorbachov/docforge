@@ -1,0 +1,4 @@
+generated 1000 pages in 20 groups
+bytes=2387858 mean=2387.9 headings=5997 links=2002 codeBlocks=1999 sha256=7d155cbbed63cfe76f6d09ab0fd9a58ee15d220399defb5cd8cccf7b3bf27e54
+manifest: fixture-manifest.json
+content:  content/docs

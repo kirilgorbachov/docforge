@@ -1,0 +1,54 @@
+# Example documentation deployment: install a released executable, validate,
+# build and deploy dist/ with no Node build step.
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install released docforge executable (linux x86_64)
+        run: |
+          set -euo pipefail
+          VERSION="0.1.0"
+          ASSET="docforge-x86_64-unknown-linux-gnu.tar.gz"
+          URL="https://github.com/${{ github.repository }}/releases/download/v${VERSION}/${ASSET}"
+          mkdir -p "$HOME/.local/bin" /tmp/docforge-release
+          curl -fsSL "$URL" -o "/tmp/docforge-release/$ASSET"
+          curl -fsSL "${URL}.sha256" -o "/tmp/docforge-release/$ASSET.sha256"
+          (cd /tmp/docforge-release && sha256sum -c "$ASSET.sha256")
+          tar -xzf "/tmp/docforge-release/$ASSET" -C /tmp/docforge-release
+          install -m 755 "/tmp/docforge-release/docforge-x86_64-unknown-linux-gnu/docforge" "$HOME/.local/bin/docforge"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          docforge --version
+      - name: Validate and build documentation
+        run: |
+          docforge check --strict
+          docforge build --strict
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,13 @@
+{
+  "name": "docforge-browser-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser, accessibility and screenshot tests for docforge's default theme and search.",
+  "scripts": {
+    "test": "node run.cjs"
+  },
+  "dependencies": {
+    "axe-core": "4.10.3",
+    "playwright-core": "1.57.0"
+  }
+}

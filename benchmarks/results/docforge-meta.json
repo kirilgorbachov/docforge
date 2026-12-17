@@ -1,0 +1,124 @@
+{
+  "date_utc": "2026-12-17T17:55:47Z",
+  "docforge_version": "docforge 0.1.0",
+  "fixtures": {
+    "100": {
+      "codeFences": 297,
+      "directives": 35,
+      "groupSizeMax": 10,
+      "groupSizeMin": 9,
+      "groups": 10,
+      "headings": {
+        "h2": 399,
+        "h3": 217,
+        "h4": 11,
+        "total": 627
+      },
+      "internalLinkOccurrences": 602,
+      "languages": [
+        "rust",
+        "typescript",
+        "javascript",
+        "python",
+        "bash",
+        "json",
+        "toml",
+        "yaml",
+        "html",
+        "css",
+        "sql"
+      ],
+      "meanBytesPerPage": 2120.42,
+      "pages": 100,
+      "schema": 1,
+      "seed": 20261217,
+      "sha256OfPageContents": "9d036140df162c126bbe39f107c4b640397018cff7c26de36cabfcaeb8e9443a",
+      "totalBytes": 212042,
+      "variant": "standard"
+    },
+    "1000": {
+      "codeFences": 2997,
+      "directives": 366,
+      "groupSizeMax": 50,
+      "groupSizeMin": 49,
+      "groups": 20,
+      "headings": {
+        "h2": 3999,
+        "h3": 2197,
+        "h4": 111,
+        "total": 6307
+      },
+      "internalLinkOccurrences": 6172,
+      "languages": [
+        "rust",
+        "typescript",
+        "javascript",
+        "python",
+        "bash",
+        "json",
+        "toml",
+        "yaml",
+        "html",
+        "css",
+        "sql"
+      ],
+      "meanBytesPerPage": 2143.24,
+      "pages": 1000,
+      "schema": 1,
+      "seed": 20261217,
+      "sha256OfPageContents": "84494a08d2969c200774dad94472e775dcbd159143d6d05265a835bf8c684e97",
+      "totalBytes": 2143243,
+      "variant": "standard"
+    },
+    "10000": {
+      "codeFences": 29997,
+      "directives": 3694,
+      "groupSizeMax": 100,
+      "groupSizeMin": 99,
+      "groups": 100,
+      "headings": {
+        "h2": 39999,
+        "h3": 21997,
+        "h4": 1111,
+        "total": 63107
+      },
+      "internalLinkOccurrences": 61892,
+      "languages": [
+        "rust",
+        "typescript",
+        "javascript",
+        "python",
+        "bash",
+        "json",
+        "toml",
+        "yaml",
+        "html",
+        "css",
+        "sql"
+      ],
+      "meanBytesPerPage": 2146.62,
+      "pages": 10000,
+      "schema": 1,
+      "seed": 20261217,
+      "sha256OfPageContents": "590e9d6f4182ebb5e3515c6d989751c0bbbba243a37e69e27def02fc2956a1bd",
+      "totalBytes": 21466248,
+      "variant": "standard"
+    }
+  },
+  "machine": {
+    "machine": "arm64",
+    "python": "3.10.9",
+    "release": "25.6.0",
+    "system": "Darwin"
+  },
+  "protocol": {
+    "body_edit": "append a unique plain paragraph marker to a non-index page (no heading/metadata change), then rebuild",
+    "coherent_search": "production publishes HTML and Pagefind together; total includes search; search stage is reported separately",
+    "rss": "max RSS of the docforge process via /usr/bin/time (macOS bytes; Linux KiB converted to bytes)",
+    "timing": "wall clock around the full process invocation, plus monotonic stage timings from JSON",
+    "warm_no_change": "build once, then repeat --json build --timings with no input changes; every output hash is verified"
+  },
+  "schema": 1,
+  "seed": 20261217,
+  "threads": 8
+}

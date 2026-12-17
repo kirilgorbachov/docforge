@@ -1,0 +1,20 @@
+/target/
+/.cargo-home/
+/.scratch/
+node_modules/
+.DS_Store
+*.swp
+*.tmp
+
+# local build artifacts; examples/starter/.gitignore is intentionally committed
+/.docforge/
+/dist/
+/examples/starter/.docforge/
+/examples/starter/dist/
+/tests/browser/test-results/
+/tests/browser/playwright-report/
+
+.npm-cache/
+
+__pycache__/
+*.pyc

@@ -1,0 +1,27 @@
+[site]
+title = "My Project"
+description = "Documentation for My Project"
+language = "en"
+
+[build]
+strict = true
+
+[theme]
+accent = "#6366f1"
+logo = "/logo.svg"
+mode = "system"
+
+[search]
+enabled = true
+
+[[nav]]
+label = "Getting started"
+items = ["index", "getting-started"]
+
+[[nav]]
+label = "Guides"
+directory = "guide"
+
+[[nav]]
+label = "API reference"
+directory = "api"

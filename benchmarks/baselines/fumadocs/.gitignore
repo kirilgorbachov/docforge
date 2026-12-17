@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.next/
+out/
+content/docs/
+fixture-manifest.json
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,1314 @@
+{
+  "pages": 1000,
+  "seed": 20261217,
+  "summary": {
+    "cold": {
+      "failures": 0,
+      "peak_rss_bytes": {
+        "max": 604930048,
+        "mean": 593194188.8,
+        "median": 591888384.0,
+        "min": 580403200,
+        "n": 10,
+        "p95": 604391833.6,
+        "stdev": 7906377.57
+      },
+      "search_stage_ms": {
+        "max": 546.61,
+        "mean": 530.62,
+        "median": 530.64,
+        "min": 522.53,
+        "n": 10,
+        "p95": 540.96,
+        "stdev": 7.02
+      },
+      "total_internal_ms": {
+        "max": 980.45,
+        "mean": 966.22,
+        "median": 964.26,
+        "min": 952.21,
+        "n": 10,
+        "p95": 978.32,
+        "stdev": 8.55
+      },
+      "wall_ms": {
+        "max": 999.57,
+        "mean": 985.29,
+        "median": 984.29,
+        "min": 971.18,
+        "n": 10,
+        "p95": 997.84,
+        "stdev": 9.28
+      }
+    },
+    "edit": {
+      "failures": 0,
+      "peak_rss_bytes": {
+        "max": 254722048,
+        "mean": 248147148.8,
+        "median": 246538240.0,
+        "min": 242139136,
+        "n": 10,
+        "p95": 253896294.4,
+        "stdev": 4405032.04
+      },
+      "search_stage_ms": {
+        "max": 564.65,
+        "mean": 536.98,
+        "median": 534.73,
+        "min": 521.32,
+        "n": 10,
+        "p95": 557.69,
+        "stdev": 12.29
+      },
+      "total_internal_ms": {
+        "max": 1151.78,
+        "mean": 1124.88,
+        "median": 1122.42,
+        "min": 1095.48,
+        "n": 10,
+        "p95": 1150.59,
+        "stdev": 16.2
+      },
+      "wall_ms": {
+        "max": 1164.5,
+        "mean": 1137.17,
+        "median": 1134.73,
+        "min": 1107.78,
+        "n": 10,
+        "p95": 1163.23,
+        "stdev": 16.32
+      }
+    },
+    "warm": {
+      "failures": 0,
+      "peak_rss_bytes": {
+        "max": 22773760,
+        "mean": 22662348.8,
+        "median": 22683648.0,
+        "min": 22544384,
+        "n": 10,
+        "p95": 22759014.4,
+        "stdev": 78688.7
+      },
+      "search_stage_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 10,
+        "p95": 0.0,
+        "stdev": 0.0
+      },
+      "total_internal_ms": {
+        "max": 100.49,
+        "mean": 83.62,
+        "median": 82.19,
+        "min": 79.04,
+        "n": 10,
+        "p95": 93.03,
+        "stdev": 6.09
+      },
+      "wall_ms": {
+        "max": 109.85,
+        "mean": 93.45,
+        "median": 92.15,
+        "min": 89.01,
+        "n": 10,
+        "p95": 102.76,
+        "stdev": 5.97
+      }
+    }
+  },
+  "threads": 8,
+  "trials": {
+    "cold": [
+      {
+        "exit_code": 0,
+        "index": 0,
+        "peak_rss_bytes": 580403200,
+        "report": {
+          "assets": 1,
+          "cache_hits": 0,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 0,
+          "files_written": 1170,
+          "invalidation": [
+            "cold build (no reusable cache state)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1000,
+          "rendered_pages": 1000,
+          "reused_pages": 0,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 4.42,
+            "discovery": 19.68,
+            "publish": 130.5,
+            "render": 198.09,
+            "routing": 4.01,
+            "search": 522.53,
+            "total": 952.21,
+            "validation": 0.29,
+            "verify": 0.0
+          }
+        },
+        "stderr_tail": "        0.96 real         2.52 user         0.52 sys\n           580403200  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               46933  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   9  voluntary context switches\n                5812  involuntary context switches\n         28223058183  instructions retired\n          9502645589  cycles elapsed\n           508314440  peak memory footprint\n",
+        "wall_ms": 971.18
+      },
+      {
+        "exit_code": 0,
+        "index": 1,
+        "peak_rss_bytes": 588300288,
+        "report": {
+          "assets": 1,
+          "cache_hits": 0,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 0,
+          "files_written": 1170,
+          "invalidation": [
+            "cold build (no reusable cache state)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1000,
+          "rendered_pages": 1000,
+          "reused_pages": 0,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 4.38,
+            "discovery": 26.88,
+            "publish": 127.63,
+            "render": 203.82,
+            "routing": 3.91,
+            "search": 546.61,
+            "total": 980.45,
+            "validation": 0.29,
+            "verify": 0.0
+          }
+        },
+        "stderr_tail": "        0.99 real         2.63 user         0.55 sys\n           588300288  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               48866  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  10  voluntary context switches\n                5944  involuntary context switches\n         28381838740  instructions retired\n          9921288092  cycles elapsed\n           521487200  peak memory footprint\n",
+        "wall_ms": 999.57
+      },
+      {
+        "exit_code": 0,
+        "index": 2,
+        "peak_rss_bytes": 596033536,
+        "report": {
+          "assets": 1,
+          "cache_hits": 0,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 0,
+          "files_written": 1170,
+          "invalidation": [
+            "cold build (no reusable cache state)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1000,
+          "rendered_pages": 1000,
+          "reused_pages": 0,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 4.26,
+            "discovery": 26.21,
+            "publish": 130.24,
+            "render": 193.6,
+            "routing": 3.89,
+            "search": 534.06,
+            "total": 965.98,
+            "validation": 0.31,
+            "verify": 0.0
+          }
+        },
+        "stderr_tail": "        0.98 real         2.54 user         0.54 sys\n           596033536  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               47579  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  10  voluntary context switches\n                6369  involuntary context switches\n         28353121621  instructions retired\n          9597638445  cycles elapsed\n           517800824  peak memory footprint\n",
+        "wall_ms": 986.28
+      },
+      {
+        "exit_code": 0,
+        "index": 3,
+        "peak_rss_bytes": 584728576,
+        "report": {
+          "assets": 1,
+          "cache_hits": 0,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 0,
+          "files_written": 1170,
+          "invalidation": [
+            "cold build (no reusable cache state)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1000,
+          "rendered_pages": 1000,
+          "reused_pages": 0,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 4.01,
+            "discovery": 28.89,
+            "publish": 126.93,
+            "render": 198.78,
+            "routing": 3.99,
+            "search": 523.79,
+            "total": 959.42,
+            "validation": 0.31,
+            "verify": 0.0
+          }
+        },
+        "stderr_tail": "        0.97 real         2.57 user         0.54 sys\n           584728576  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               46606  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  11  voluntary context switches\n                6119  involuntary context switches\n         28331677674  instructions retired\n          9680984597  cycles elapsed\n           512803680  peak memory footprint\n",
+        "wall_ms": 979.68
+      },
+      {
+        "exit_code": 0,
+        "index": 4,
+        "peak_rss_bytes": 591626240,
+        "report": {
+          "assets": 1,
+          "cache_hits": 0,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 0,
+          "files_written": 1170,
+          "invalidation": [
+            "cold build (no reusable cache state)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1000,
+          "rendered_pages": 1000,
+          "reused_pages": 0,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 4.16,
+            "discovery": 27.12,
+            "publish": 128.12,
+            "render": 203.77,
+            "routing": 3.93,
+            "search": 533.07,
+            "total": 973.15,
+            "validation": 0.29,
+            "verify": 0.0
+          }
+        },
+        "stderr_tail": "        0.99 real         2.58 user         0.53 sys\n           591626240  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               47583  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  10  voluntary context switches\n                5995  involuntary context switches\n         28344388673  instructions retired\n          9727624287  cycles elapsed\n           522617720  peak memory footprint\n",
+        "wall_ms": 993.26
+      },
+      {
+        "exit_code": 0,
+        "index": 5,
+        "peak_rss_bytes": 603734016,
+        "report": {
+          "assets": 1,
+          "cache_hits": 0,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 0,
+          "files_written": 1170,
+          "invalidation": [
+            "cold build (no reusable cache state)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1000,
+          "rendered_pages": 1000,
+          "reused_pages": 0,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 4.52,
+            "discovery": 28.2,
+            "publish": 125.85,
+            "render": 198.93,
+            "routing": 4.08,
+            "search": 528.53,
+            "total": 962.39,
+            "validation": 0.3,
+            "verify": 0.0
+          }
+        },
+        "stderr_tail": "        0.97 real         2.56 user         0.55 sys\n           603734016  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               48740  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  10  voluntary context switches\n                6575  involuntary context switches\n         28355356225  instructions retired\n          9731734592  cycles elapsed\n           526189384  peak memory footprint\n",
+        "wall_ms": 982.31
+      },
+      {
+        "exit_code": 0,
+        "index": 6,
+        "peak_rss_bytes": 590757888,
+        "report": {
+          "assets": 1,
+          "cache_hits": 0,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 0,
+          "files_written": 1170,
+          "invalidation": [
+            "cold build (no reusable cache state)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1000,
+          "rendered_pages": 1000,
+          "reused_pages": 0,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 4.15,
+            "discovery": 28.66,
+            "publish": 130.93,
+            "render": 195.67,
+            "routing": 4.0,
+            "search": 532.62,
+            "total": 969.83,
+            "validation": 0.3,
+            "verify": 0.0
+          }
+        },
+        "stderr_tail": "        0.98 real         2.59 user         0.56 sys\n           590757888  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               48135  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  10  voluntary context switches\n                6252  involuntary context switches\n         28366268852  instructions retired\n          9816247503  cycles elapsed\n           519373688  peak memory footprint\n",
+        "wall_ms": 990.35
+      },
+      {
+        "exit_code": 0,
+        "index": 7,
+        "peak_rss_bytes": 599277568,
+        "report": {
+          "assets": 1,
+          "cache_hits": 0,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 0,
+          "files_written": 1170,
+          "invalidation": [
+            "cold build (no reusable cache state)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1000,
+          "rendered_pages": 1000,
+          "reused_pages": 0,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 4.17,
+            "discovery": 26.34,
+            "publish": 131.4,
+            "render": 195.46,
+            "routing": 4.02,
+            "search": 529.55,
+            "total": 962.54,
+            "validation": 0.33,
+            "verify": 0.0
+          }
+        },
+        "stderr_tail": "        0.97 real         2.51 user         0.56 sys\n           599277568  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               49118  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  10  voluntary context switches\n                5813  involuntary context switches\n         28347431483  instructions retired\n          9561594465  cycles elapsed\n           527336312  peak memory footprint\n",
+        "wall_ms": 978.5
+      },
+      {
+        "exit_code": 0,
+        "index": 8,
+        "peak_rss_bytes": 592150528,
+        "report": {
+          "assets": 1,
+          "cache_hits": 0,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 0,
+          "files_written": 1170,
+          "invalidation": [
+            "cold build (no reusable cache state)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1000,
+          "rendered_pages": 1000,
+          "reused_pages": 0,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 5.03,
+            "discovery": 27.01,
+            "publish": 127.85,
+            "render": 192.44,
+            "routing": 4.07,
+            "search": 531.73,
+            "total": 960.47,
+            "validation": 0.33,
+            "verify": 0.0
+          }
+        },
+        "stderr_tail": "        0.97 real         2.62 user         0.54 sys\n           592150528  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               48078  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  10  voluntary context switches\n                6460  involuntary context switches\n         28312663552  instructions retired\n          9856095426  cycles elapsed\n           520635256  peak memory footprint\n",
+        "wall_ms": 976.0
+      },
+      {
+        "exit_code": 0,
+        "index": 9,
+        "peak_rss_bytes": 604930048,
+        "report": {
+          "assets": 1,
+          "cache_hits": 0,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 0,
+          "files_written": 1170,
+          "invalidation": [
+            "cold build (no reusable cache state)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1000,
+          "rendered_pages": 1000,
+          "reused_pages": 0,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 4.35,
+            "discovery": 27.4,
+            "publish": 131.54,
+            "render": 213.14,
+            "routing": 3.94,
+            "search": 523.71,
+            "total": 975.72,
+            "validation": 0.3,
+            "verify": 0.0
+          }
+        },
+        "stderr_tail": "        0.99 real         2.54 user         0.55 sys\n           604930048  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               48529  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  10  voluntary context switches\n                6165  involuntary context switches\n         28411250363  instructions retired\n          9640229563  cycles elapsed\n           526173024  peak memory footprint\n",
+        "wall_ms": 995.73
+      }
+    ],
+    "edit": [
+      {
+        "edited_page": "g010/page-050.md",
+        "exit_code": 0,
+        "index": 0,
+        "peak_rss_bytes": 242139136,
+        "report": {
+          "assets": 1,
+          "cache_hits": 999,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1000,
+          "files_written": 170,
+          "invalidation": [
+            "body-only edit in 1 page(s)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1,
+          "rendered_pages": 1,
+          "reused_pages": 999,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 21.42,
+            "publish": 441.3,
+            "render": 0.61,
+            "routing": 4.01,
+            "search": 527.16,
+            "total": 1095.48,
+            "validation": 0.3,
+            "verify": 38.68
+          }
+        },
+        "stderr_tail": "        1.10 real         1.94 user         0.81 sys\n           242139136  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               21364  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   5  voluntary context switches\n                2466  involuntary context switches\n         25042919095  instructions retired\n          8611376100  cycles elapsed\n           207225456  peak memory footprint\n",
+        "wall_ms": 1107.78
+      },
+      {
+        "edited_page": "g010/page-050.md",
+        "exit_code": 0,
+        "index": 1,
+        "peak_rss_bytes": 252887040,
+        "report": {
+          "assets": 1,
+          "cache_hits": 999,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1000,
+          "files_written": 170,
+          "invalidation": [
+            "body-only edit in 1 page(s)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1,
+          "rendered_pages": 1,
+          "reused_pages": 999,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 26.4,
+            "publish": 435.61,
+            "render": 0.56,
+            "routing": 3.86,
+            "search": 533.01,
+            "total": 1118.11,
+            "validation": 0.35,
+            "verify": 47.13
+          }
+        },
+        "stderr_tail": "        1.12 real         1.95 user         0.83 sys\n           252887040  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               21746  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   5  voluntary context switches\n                2529  involuntary context switches\n         25358552806  instructions retired\n          8705586023  cycles elapsed\n           212288136  peak memory footprint\n",
+        "wall_ms": 1130.71
+      },
+      {
+        "edited_page": "g010/page-050.md",
+        "exit_code": 0,
+        "index": 2,
+        "peak_rss_bytes": 244908032,
+        "report": {
+          "assets": 1,
+          "cache_hits": 999,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1000,
+          "files_written": 170,
+          "invalidation": [
+            "body-only edit in 1 page(s)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1,
+          "rendered_pages": 1,
+          "reused_pages": 999,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 27.0,
+            "publish": 427.97,
+            "render": 0.63,
+            "routing": 3.93,
+            "search": 549.18,
+            "total": 1128.65,
+            "validation": 0.32,
+            "verify": 48.29
+          }
+        },
+        "stderr_tail": "        1.13 real         2.11 user         0.83 sys\n           244908032  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               20854  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   5  voluntary context switches\n                2795  involuntary context switches\n         25299700885  instructions retired\n          9153584859  cycles elapsed\n           207028848  peak memory footprint\n",
+        "wall_ms": 1140.6
+      },
+      {
+        "edited_page": "g010/page-050.md",
+        "exit_code": 0,
+        "index": 3,
+        "peak_rss_bytes": 252346368,
+        "report": {
+          "assets": 1,
+          "cache_hits": 999,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1000,
+          "files_written": 170,
+          "invalidation": [
+            "body-only edit in 1 page(s)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1,
+          "rendered_pages": 1,
+          "reused_pages": 999,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 25.45,
+            "publish": 490.23,
+            "render": 0.54,
+            "routing": 4.03,
+            "search": 521.32,
+            "total": 1151.78,
+            "validation": 0.29,
+            "verify": 46.44
+          }
+        },
+        "stderr_tail": "        1.16 real         1.86 user         0.83 sys\n           252346368  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               21497  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   9  voluntary context switches\n                2521  involuntary context switches\n         25299838602  instructions retired\n          8412071115  cycles elapsed\n           210961008  peak memory footprint\n",
+        "wall_ms": 1164.5
+      },
+      {
+        "edited_page": "g010/page-050.md",
+        "exit_code": 0,
+        "index": 4,
+        "peak_rss_bytes": 251789312,
+        "report": {
+          "assets": 1,
+          "cache_hits": 999,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1000,
+          "files_written": 170,
+          "invalidation": [
+            "body-only edit in 1 page(s)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1,
+          "rendered_pages": 1,
+          "reused_pages": 999,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 27.17,
+            "publish": 436.55,
+            "render": 0.63,
+            "routing": 4.13,
+            "search": 538.54,
+            "total": 1123.98,
+            "validation": 0.29,
+            "verify": 46.53
+          }
+        },
+        "stderr_tail": "        1.13 real         1.97 user         0.83 sys\n           251789312  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               21719  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   5  voluntary context switches\n                2498  involuntary context switches\n         25323440059  instructions retired\n          8762221040  cycles elapsed\n           210109040  peak memory footprint\n",
+        "wall_ms": 1136.26
+      },
+      {
+        "edited_page": "g010/page-050.md",
+        "exit_code": 0,
+        "index": 5,
+        "peak_rss_bytes": 254722048,
+        "report": {
+          "assets": 1,
+          "cache_hits": 999,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1000,
+          "files_written": 170,
+          "invalidation": [
+            "body-only edit in 1 page(s)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1,
+          "rendered_pages": 1,
+          "reused_pages": 999,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 27.22,
+            "publish": 435.03,
+            "render": 0.62,
+            "routing": 4.04,
+            "search": 533.79,
+            "total": 1118.25,
+            "validation": 0.31,
+            "verify": 48.93
+          }
+        },
+        "stderr_tail": "        1.12 real         1.91 user         0.82 sys\n           254722048  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               16710  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   5  voluntary context switches\n                2310  involuntary context switches\n         25318360014  instructions retired\n          8542896890  cycles elapsed\n           214467184  peak memory footprint\n",
+        "wall_ms": 1129.97
+      },
+      {
+        "edited_page": "g010/page-050.md",
+        "exit_code": 0,
+        "index": 6,
+        "peak_rss_bytes": 246710272,
+        "report": {
+          "assets": 1,
+          "cache_hits": 999,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1000,
+          "files_written": 170,
+          "invalidation": [
+            "body-only edit in 1 page(s)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1,
+          "rendered_pages": 1,
+          "reused_pages": 999,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 27.09,
+            "publish": 435.94,
+            "render": 0.61,
+            "routing": 3.97,
+            "search": 535.67,
+            "total": 1125.62,
+            "validation": 0.28,
+            "verify": 48.05
+          }
+        },
+        "stderr_tail": "        1.13 real         1.93 user         0.84 sys\n           246710272  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               21112  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   5  voluntary context switches\n                2490  involuntary context switches\n         25345313723  instructions retired\n          8680689063  cycles elapsed\n           207045232  peak memory footprint\n",
+        "wall_ms": 1137.89
+      },
+      {
+        "edited_page": "g010/page-050.md",
+        "exit_code": 0,
+        "index": 7,
+        "peak_rss_bytes": 243417088,
+        "report": {
+          "assets": 1,
+          "cache_hits": 999,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1000,
+          "files_written": 170,
+          "invalidation": [
+            "body-only edit in 1 page(s)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1,
+          "rendered_pages": 1,
+          "reused_pages": 999,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 26.42,
+            "publish": 435.61,
+            "render": 0.6,
+            "routing": 4.03,
+            "search": 537.99,
+            "total": 1120.87,
+            "validation": 0.37,
+            "verify": 48.75
+          }
+        },
+        "stderr_tail": "        1.13 real         1.87 user         0.83 sys\n           243417088  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               21372  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   5  voluntary context switches\n                2626  involuntary context switches\n         25341041182  instructions retired\n          8473119131  cycles elapsed\n           207127152  peak memory footprint\n",
+        "wall_ms": 1133.2
+      },
+      {
+        "edited_page": "g010/page-050.md",
+        "exit_code": 0,
+        "index": 8,
+        "peak_rss_bytes": 246366208,
+        "report": {
+          "assets": 1,
+          "cache_hits": 999,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1000,
+          "files_written": 170,
+          "invalidation": [
+            "body-only edit in 1 page(s)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1,
+          "rendered_pages": 1,
+          "reused_pages": 999,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 26.65,
+            "publish": 437.06,
+            "render": 0.57,
+            "routing": 3.88,
+            "search": 564.65,
+            "total": 1149.14,
+            "validation": 0.3,
+            "verify": 47.44
+          }
+        },
+        "stderr_tail": "        1.15 real         2.14 user         0.84 sys\n           246366208  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               22211  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   5  voluntary context switches\n                3225  involuntary context switches\n         25353615721  instructions retired\n          9338849344  cycles elapsed\n           206455384  peak memory footprint\n",
+        "wall_ms": 1161.67
+      },
+      {
+        "edited_page": "g010/page-050.md",
+        "exit_code": 0,
+        "index": 9,
+        "peak_rss_bytes": 246185984,
+        "report": {
+          "assets": 1,
+          "cache_hits": 999,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1000,
+          "files_written": 170,
+          "invalidation": [
+            "body-only edit in 1 page(s)"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 1,
+          "rendered_pages": 1,
+          "reused_pages": 999,
+          "routes": 1000,
+          "search_files": 162,
+          "search_rebuilt": true,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 26.96,
+            "publish": 437.48,
+            "render": 0.64,
+            "routing": 4.06,
+            "search": 528.52,
+            "total": 1116.91,
+            "validation": 0.3,
+            "verify": 47.43
+          }
+        },
+        "stderr_tail": "        1.12 real         1.87 user         0.83 sys\n           246185984  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               21081  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   5  voluntary context switches\n                2458  involuntary context switches\n         25337622987  instructions retired\n          8449468017  cycles elapsed\n           207389296  peak memory footprint\n",
+        "wall_ms": 1129.1
+      }
+    ],
+    "warm": [
+      {
+        "exit_code": 0,
+        "index": 0,
+        "peak_rss_bytes": 22560768,
+        "report": {
+          "assets": 1,
+          "cache_hits": 1000,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1169,
+          "files_written": 0,
+          "invalidation": [
+            "no changes"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 0,
+          "rendered_pages": 0,
+          "reused_pages": 1000,
+          "routes": 1000,
+          "search_files": 0,
+          "search_rebuilt": false,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 27.15,
+            "publish": 0.0,
+            "render": 0.0,
+            "routing": 0.0,
+            "search": 0.0,
+            "total": 100.49,
+            "validation": 0.0,
+            "verify": 45.45
+          }
+        },
+        "stderr_tail": "        0.10 real         0.03 user         0.07 sys\n            22560768  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1618  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  69  involuntary context switches\n          1191302569  instructions retired\n           356564431  cycles elapsed\n            15794584  peak memory footprint\n",
+        "wall_ms": 109.85
+      },
+      {
+        "exit_code": 0,
+        "index": 1,
+        "peak_rss_bytes": 22708224,
+        "report": {
+          "assets": 1,
+          "cache_hits": 1000,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1169,
+          "files_written": 0,
+          "invalidation": [
+            "no changes"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 0,
+          "rendered_pages": 0,
+          "reused_pages": 1000,
+          "routes": 1000,
+          "search_files": 0,
+          "search_rebuilt": false,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 20.89,
+            "publish": 0.0,
+            "render": 0.0,
+            "routing": 0.0,
+            "search": 0.0,
+            "total": 82.98,
+            "validation": 0.0,
+            "verify": 38.82
+          }
+        },
+        "stderr_tail": "        0.08 real         0.03 user         0.05 sys\n            22708224  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1628  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  72  involuntary context switches\n           884643160  instructions retired\n           297147356  cycles elapsed\n            15942040  peak memory footprint\n",
+        "wall_ms": 92.91
+      },
+      {
+        "exit_code": 0,
+        "index": 2,
+        "peak_rss_bytes": 22642688,
+        "report": {
+          "assets": 1,
+          "cache_hits": 1000,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1169,
+          "files_written": 0,
+          "invalidation": [
+            "no changes"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 0,
+          "rendered_pages": 0,
+          "reused_pages": 1000,
+          "routes": 1000,
+          "search_files": 0,
+          "search_rebuilt": false,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 20.16,
+            "publish": 0.0,
+            "render": 0.0,
+            "routing": 0.0,
+            "search": 0.0,
+            "total": 81.36,
+            "validation": 0.0,
+            "verify": 39.25
+          }
+        },
+        "stderr_tail": "        0.08 real         0.03 user         0.05 sys\n            22642688  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1624  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  86  involuntary context switches\n           884739983  instructions retired\n           285901184  cycles elapsed\n            15892912  peak memory footprint\n",
+        "wall_ms": 90.78
+      },
+      {
+        "exit_code": 0,
+        "index": 3,
+        "peak_rss_bytes": 22708224,
+        "report": {
+          "assets": 1,
+          "cache_hits": 1000,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1169,
+          "files_written": 0,
+          "invalidation": [
+            "no changes"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 0,
+          "rendered_pages": 0,
+          "reused_pages": 1000,
+          "routes": 1000,
+          "search_files": 0,
+          "search_rebuilt": false,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 21.44,
+            "publish": 0.0,
+            "render": 0.0,
+            "routing": 0.0,
+            "search": 0.0,
+            "total": 79.04,
+            "validation": 0.0,
+            "verify": 36.87
+          }
+        },
+        "stderr_tail": "        0.08 real         0.03 user         0.05 sys\n            22708224  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1626  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  81  involuntary context switches\n           883409419  instructions retired\n           281715118  cycles elapsed\n            15942040  peak memory footprint\n",
+        "wall_ms": 89.01
+      },
+      {
+        "exit_code": 0,
+        "index": 4,
+        "peak_rss_bytes": 22577152,
+        "report": {
+          "assets": 1,
+          "cache_hits": 1000,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1169,
+          "files_written": 0,
+          "invalidation": [
+            "no changes"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 0,
+          "rendered_pages": 0,
+          "reused_pages": 1000,
+          "routes": 1000,
+          "search_files": 0,
+          "search_rebuilt": false,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 20.04,
+            "publish": 0.0,
+            "render": 0.0,
+            "routing": 0.0,
+            "search": 0.0,
+            "total": 81.74,
+            "validation": 0.0,
+            "verify": 40.2
+          }
+        },
+        "stderr_tail": "        0.08 real         0.03 user         0.05 sys\n            22577152  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1619  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  77  involuntary context switches\n           885143882  instructions retired\n           294911727  cycles elapsed\n            15794560  peak memory footprint\n",
+        "wall_ms": 92.02
+      },
+      {
+        "exit_code": 0,
+        "index": 5,
+        "peak_rss_bytes": 22675456,
+        "report": {
+          "assets": 1,
+          "cache_hits": 1000,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1169,
+          "files_written": 0,
+          "invalidation": [
+            "no changes"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 0,
+          "rendered_pages": 0,
+          "reused_pages": 1000,
+          "routes": 1000,
+          "search_files": 0,
+          "search_rebuilt": false,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 21.59,
+            "publish": 0.0,
+            "render": 0.0,
+            "routing": 0.0,
+            "search": 0.0,
+            "total": 79.9,
+            "validation": 0.0,
+            "verify": 38.33
+          }
+        },
+        "stderr_tail": "        0.08 real         0.03 user         0.05 sys\n            22675456  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1624  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  64  involuntary context switches\n           883801061  instructions retired\n           288709948  cycles elapsed\n            15909272  peak memory footprint\n",
+        "wall_ms": 89.29
+      },
+      {
+        "exit_code": 0,
+        "index": 6,
+        "peak_rss_bytes": 22691840,
+        "report": {
+          "assets": 1,
+          "cache_hits": 1000,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1169,
+          "files_written": 0,
+          "invalidation": [
+            "no changes"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 0,
+          "rendered_pages": 0,
+          "reused_pages": 1000,
+          "routes": 1000,
+          "search_files": 0,
+          "search_rebuilt": false,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 22.28,
+            "publish": 0.0,
+            "render": 0.0,
+            "routing": 0.0,
+            "search": 0.0,
+            "total": 83.92,
+            "validation": 0.0,
+            "verify": 39.13
+          }
+        },
+        "stderr_tail": "        0.09 real         0.03 user         0.05 sys\n            22691840  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1627  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  66  involuntary context switches\n           884195726  instructions retired\n           302957560  cycles elapsed\n            15925656  peak memory footprint\n",
+        "wall_ms": 94.1
+      },
+      {
+        "exit_code": 0,
+        "index": 7,
+        "peak_rss_bytes": 22740992,
+        "report": {
+          "assets": 1,
+          "cache_hits": 1000,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1169,
+          "files_written": 0,
+          "invalidation": [
+            "no changes"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 0,
+          "rendered_pages": 0,
+          "reused_pages": 1000,
+          "routes": 1000,
+          "search_files": 0,
+          "search_rebuilt": false,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 21.08,
+            "publish": 0.0,
+            "render": 0.0,
+            "routing": 0.0,
+            "search": 0.0,
+            "total": 82.41,
+            "validation": 0.0,
+            "verify": 39.05
+          }
+        },
+        "stderr_tail": "        0.08 real         0.03 user         0.05 sys\n            22740992  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1628  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  67  involuntary context switches\n           883631953  instructions retired\n           297132011  cycles elapsed\n            15974808  peak memory footprint\n",
+        "wall_ms": 92.26
+      },
+      {
+        "exit_code": 0,
+        "index": 8,
+        "peak_rss_bytes": 22773760,
+        "report": {
+          "assets": 1,
+          "cache_hits": 1000,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1169,
+          "files_written": 0,
+          "invalidation": [
+            "no changes"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 0,
+          "rendered_pages": 0,
+          "reused_pages": 1000,
+          "routes": 1000,
+          "search_files": 0,
+          "search_rebuilt": false,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 21.06,
+            "publish": 0.0,
+            "render": 0.0,
+            "routing": 0.0,
+            "search": 0.0,
+            "total": 81.96,
+            "validation": 0.0,
+            "verify": 38.79
+          }
+        },
+        "stderr_tail": "        0.08 real         0.03 user         0.05 sys\n            22773760  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1630  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  67  involuntary context switches\n           884107037  instructions retired\n           295765713  cycles elapsed\n            15991168  peak memory footprint\n",
+        "wall_ms": 92.14
+      },
+      {
+        "exit_code": 0,
+        "index": 9,
+        "peak_rss_bytes": 22544384,
+        "report": {
+          "assets": 1,
+          "cache_hits": 1000,
+          "command": "build",
+          "diagnostics": [],
+          "files_reused": 1169,
+          "files_written": 0,
+          "invalidation": [
+            "no changes"
+          ],
+          "mode": "production",
+          "ok": true,
+          "output_dir": "dist",
+          "pages": 1000,
+          "parsed_pages": 0,
+          "rendered_pages": 0,
+          "reused_pages": 1000,
+          "routes": 1000,
+          "search_files": 0,
+          "search_rebuilt": false,
+          "timings_ms": {
+            "compile": 0.0,
+            "discovery": 21.17,
+            "publish": 0.0,
+            "render": 0.0,
+            "routing": 0.0,
+            "search": 0.0,
+            "total": 82.44,
+            "validation": 0.0,
+            "verify": 38.94
+          }
+        },
+        "stderr_tail": "        0.08 real         0.03 user         0.05 sys\n            22544384  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1620  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  78  involuntary context switches\n           884386725  instructions retired\n           295683535  cycles elapsed\n            15778200  peak memory footprint\n",
+        "wall_ms": 92.15
+      }
+    ]
+  },
+  "variant": "standard",
+  "workload": "standard"
+}

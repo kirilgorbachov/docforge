@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "benchmark": "fumadocs-next-static-export",
+  "label": "fumadocs-100-cold",
+  "mode": "cold",
+  "command": "/usr/bin/time -l /Users/admin/.nvm/versions/node/v24.22.3/bin/node node_modules/next/dist/bin/next build",
+  "nodeVersion": "v24.22.3",
+  "platform": "darwin-arm64",
+  "osRelease": "25.6.0",
+  "cpuModel": "Apple M2 Max",
+  "cpuCount": 12,
+  "totalMemoryBytes": 68719476736,
+  "startedAt": "2026-12-17T13:56:19.848Z",
+  "endedAt": "2026-12-17T13:56:23.622Z",
+  "wallMs": 3774.1,
+  "exitCode": 0,
+  "signal": null,
+  "ok": true,
+  "failure": null,
+  "fixture": {
+    "pageCount": 100,
+    "groupCount": 20,
+    "seed": 20261217,
+    "variant": "common",
+    "workload": "standard",
+    "totalBytes": 236842,
+    "meanBytesPerPage": 2368.4,
+    "headingTotal": 597,
+    "linkTotal": 202,
+    "codeBlocks": 199,
+    "contentSha256": "1151b183b949d947e6a414046dcddf96fa68d60c087663a0143fc11118a6c4a3"
+  },
+  "measurement": {
+    "timer": "process.hrtime.bigint() around next build spawn to process close; includes Node startup and static search export",
+    "htmlReadyMs": null,
+    "searchReadyMs": null,
+    "note": "Fumadocs static export emits HTML and /api/search in one `next build`; the baseline does not expose separate HTML-ready and search-ready completion signals.",
+    "peakRssMiB": 810.9,
+    "rssScope": "macOS /usr/bin/time -l maximum resident set size for the Next build process; not a process-tree sum",
+    "rssSamples": 0,
+    "timeWrapperMaxRssBytes": 850313216,
+    "cachePolicy": "removed .next and out before the run"
+  },
+  "validation": {
+    "htmlFiles": 102,
+    "expectedHtmlFiles": 100,
+    "missingHtml": [],
+    "unexpectedHtml": [
+      "404.html",
+      "_not-found.html"
+    ],
+    "outputFiles": 526,
+    "outputBytes": 22061589,
+    "nextStaticBytes": 1204892,
+    "initialAssetBytes": 1204892,
+    "search": {
+      "path": "out/api/search",
+      "bytes": 1373296,
+      "sha256": "98af261635dba7387270dfd6bab48b80547ab53f280af1f8857a187239108941",
+      "parsed": true,
+      "uniquePageIds": 100,
+      "internalIds": 2393,
+      "narrative": "advanced"
+    }
+  },
+  "rawLog": "results/fumadocs-100-cold.raw.log"
+}

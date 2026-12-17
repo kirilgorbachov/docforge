@@ -1,0 +1,47 @@
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 20ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.3s
+  Running TypeScript ...
+  Finished TypeScript in 334ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/103) ...
+  Generating static pages using 5 workers (25/103) 
+  Generating static pages using 5 workers (51/103) 
+  Generating static pages using 5 workers (77/103) 
+✓ Generating static pages using 5 workers (103/103) in 616ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├   /[[...slug]]
+│ ├ ● /group-01
+│ ├ ● /group-01/page-001
+│ ├ ● /group-01/page-002
+│ └ ● [+97 more paths]
+└ ○ /api/search
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+        3.77 real        15.77 user         2.58 sys
+           850313216  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              243415  page reclaims
+                 678  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                1049  messages sent
+                1914  messages received
+                 278  signals received
+                 609  voluntary context switches
+               79704  involuntary context switches
+         67384828692  instructions retired
+         39918157889  cycles elapsed
+           677473656  peak memory footprint

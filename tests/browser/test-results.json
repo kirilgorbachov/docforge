@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-17T18:39:05.592Z",
+  "previewUrl": "http://127.0.0.1:59545/",
+  "results": [
+    {
+      "name": "page structure, single H1, active sidebar and metadata",
+      "ok": true
+    },
+    {
+      "name": "tabs: click and ArrowRight keyboard activation",
+      "ok": true
+    },
+    {
+      "name": "search: open, idle state, results, links and section links",
+      "ok": true
+    },
+    {
+      "name": "search: Enter opens a result and closes the dialog; focus restores",
+      "ok": true
+    },
+    {
+      "name": "search: keyboard arrow navigation and empty state",
+      "ok": true
+    },
+    {
+      "name": "theme toggle cycles and persists without wrong-theme flash markers",
+      "ok": true
+    },
+    {
+      "name": "mobile: no horizontal scroll, drawer focus/escape/backdrop",
+      "ok": true
+    },
+    {
+      "name": "no-JS: navigation readable, all tab panels visible, dark OS fallback, clear fallbacks",
+      "ok": true
+    },
+    {
+      "name": "accessibility: axe WCAG 2.2 AA on normal page and open search dialog",
+      "ok": true
+    },
+    {
+      "name": "release screenshots: 390/768/1440 in light and dark",
+      "ok": true
+    },
+    {
+      "name": "no browser console/page errors",
+      "ok": true
+    }
+  ],
+  "consoleErrors": []
+}

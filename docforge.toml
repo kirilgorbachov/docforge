@@ -1,0 +1,31 @@
+[site]
+title = "docforge"
+description = "A Rust-native documentation framework and static compiler for Markdown repositories."
+language = "en"
+
+[build]
+content_dir = "docs"
+public_dir = "public"
+out_dir = "dist"
+cache_dir = ".docforge"
+strict = true
+
+[theme]
+accent = "#6366f1"
+logo = "/logo.svg"
+mode = "system"
+
+[search]
+enabled = true
+
+[[nav]]
+label = "Getting started"
+items = ["index", "getting-started"]
+
+[[nav]]
+label = "Guides"
+directory = "guide"
+
+[[nav]]
+label = "Reference"
+directory = "reference"

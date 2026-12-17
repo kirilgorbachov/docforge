@@ -1,0 +1,46 @@
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 20ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 766ms
+  Running TypeScript ...
+  Finished TypeScript in 380ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/1003) ...
+  Generating static pages using 5 workers (250/1003) 
+  Generating static pages using 5 workers (501/1003) 
+  Generating static pages using 5 workers (752/1003) 
+✓ Generating static pages using 5 workers (1003/1003) in 5.0s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├   /[[...slug]]
+│ ├ ● /group-01
+│ ├ ● /group-01/page-001
+│ ├ ● /group-01/page-002
+│ └ ● [+997 more paths]
+└ ○ /api/search
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+        8.66 real        32.82 user         9.23 sys
+           749469696  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              575524  page reclaims
+                5566  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                1085  messages sent
+                 890  messages received
+                 260  signals received
+                7672  voluntary context switches
+              200361  involuntary context switches
+         50269030620  instructions retired
+         24528405202  cycles elapsed
+           431894384  peak memory footprint

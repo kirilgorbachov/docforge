@@ -1,0 +1,38 @@
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 18ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 38.5s
+  Running TypeScript ...
+  Finished TypeScript in 688ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/10003) ...
+  Generating static pages using 5 workers (2169/10003) 
+  Generating static pages using 5 workers (2500/10003) 
+  Generating static pages using 5 workers (4665/10003) 
+  Generating static pages using 5 workers (5001/10003) 
+  Generating static pages using 5 workers (7195/10003) 
+  Generating static pages using 5 workers (7502/10003) 
+  Generating static pages using 5 workers (9545/10003) 
+✓ Generating static pages using 5 workers (10003/10003) in 4.8min
+  Finalizing page optimization ...
+
+> Build error occurred
+Error: ENOSPC: no space left on device, copyfile '/Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/.next/server/app/group-16/page-100.html' -> '/Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/out/group-16/page-100.html'
+    at async Object.copyFile (node:internal/fs/promises:1327:10)
+    at async /Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/node_modules/next/dist/export/index.js:756:13
+    at async Promise.all (index 7604)
+    at async exportAppImpl (/Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/node_modules/next/dist/export/index.js:679:9)
+    at async /Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/node_modules/next/dist/export/index.js:828:16
+    at async Span.traceAsyncFn (/Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/node_modules/next/dist/trace/trace.js:168:20)
+    at async writeFullyStaticExport (/Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/node_modules/next/dist/build/index.js:432:5)
+    at async /Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/node_modules/next/dist/build/index.js:2954:21
+    at async Span.traceAsyncFn (/Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/node_modules/next/dist/trace/trace.js:168:20)
+    at async /Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/node_modules/next/dist/build/index.js:2953:17 {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'copyfile',
+  path: '/Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/.next/server/app/group-16/page-100.html',
+  dest: '/Users/admin/projects/DeepseekWorkspace/benchmarks/baselines/fumadocs/out/group-16/page-100.html'
+}

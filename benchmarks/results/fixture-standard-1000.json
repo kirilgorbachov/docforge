@@ -1,0 +1,34 @@
+{
+  "codeFences": 2997,
+  "directives": 366,
+  "groupSizeMax": 50,
+  "groupSizeMin": 49,
+  "groups": 20,
+  "headings": {
+    "h2": 3999,
+    "h3": 2197,
+    "h4": 111,
+    "total": 6307
+  },
+  "internalLinkOccurrences": 6172,
+  "languages": [
+    "rust",
+    "typescript",
+    "javascript",
+    "python",
+    "bash",
+    "json",
+    "toml",
+    "yaml",
+    "html",
+    "css",
+    "sql"
+  ],
+  "meanBytesPerPage": 2143.24,
+  "pages": 1000,
+  "schema": 1,
+  "seed": 20261217,
+  "sha256OfPageContents": "84494a08d2969c200774dad94472e775dcbd159143d6d05265a835bf8c684e97",
+  "totalBytes": 2143243,
+  "variant": "standard"
+}

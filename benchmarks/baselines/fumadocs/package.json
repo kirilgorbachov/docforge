@@ -1,0 +1,39 @@
+{
+  "name": "docforge-benchmark-fumadocs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Feature-equivalent Fumadocs + Next.js static-export benchmark baseline for docforge. Benchmark tooling only; not part of the product.",
+  "scripts": {
+    "generate": "node scripts/generate-fixture.mjs",
+    "build": "next build",
+    "benchmark:cold": "node scripts/run-build.mjs --mode cold",
+    "benchmark:warm": "node scripts/run-build.mjs --mode warm",
+    "dev": "next dev",
+    "serve": "serve out -l 4173",
+    "fixture:100": "node scripts/generate-fixture.mjs --pages 100 --clean",
+    "fixture:1000": "node scripts/generate-fixture.mjs --pages 1000 --clean",
+    "fixture:10000": "node scripts/generate-fixture.mjs --pages 10000 --clean"
+  },
+  "dependencies": {
+    "fumadocs-core": "17.0.1",
+    "fumadocs-mdx": "16.1.4",
+    "fumadocs-ui": "17.0.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/mdx": "2.0.14",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.34",
+    "serve": "14.2.8",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": "^22.15.0 || >=23.5.0"
+  }
+}
