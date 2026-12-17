@@ -1,6 +1,6 @@
 ---
 title: Documentation at native speed
-description: A complete, self-hosted guide to docforge — the Rust-native documentation framework for Markdown repositories.
+description: The Rust-native documentation framework for Markdown repositories — now in DocForge Glass, a luminous default theme that keeps your content first.
 sidebar_label: Overview
 order: 0
 ---
@@ -10,9 +10,10 @@ searchable documentation site. You need a native executable, your docs and an
 optional TOML file. There is no Node.js build stack, no hydration runtime and
 no external service.
 
-This site is rendered by the same `docforge` binary you can install today:
-every page, callout, tab and search result you see is produced by the compiler
-described in these guides.
+This site is rendered by the same `docforge` binary you can install today —
+including **DocForge Glass**, the new default theme. Every page, callout, tab
+and search result you see is produced by the compiler described in these
+guides.
 
 :::tip title="Read this site as a test"
 The documentation you are reading is built by `docforge build` in this
@@ -24,18 +25,34 @@ navigation and directive validation protects this site.
 
 :::cards
 :::card title="Getting started" href="./getting-started.md"
-Install the CLI, scaffold a project and make your first production build.
+Install the CLI, scaffold a project and ship your first docs site.
+:::
+:::card title="DocForge Glass" href="./guide/docforge-glass.md"
+Principles, the material recipe and a live specimen.
 :::
 :::card title="Components" href="./guide/components.md"
-Callouts, tabs, steps, cards, highlighted code and GFM primitives.
+Callouts, tabs, steps, cards and code in their new skins.
 :::
 :::card title="Configuration" href="./guide/configuration.md"
-Every TOML key, its default, validation rules and navigation strategy.
+Every TOML key, its default and validation rules.
 :::
 :::card title="Incremental builds" href="./guide/incremental-builds.md"
-How cache keys, invalidation, verification and safe publication fit together.
+Cache keys, invalidation and safe publication.
 :::
 :::
+
+## Designed to disappear
+
+DocForge Glass treats the interface as a calm layer above the page. A floating
+glass rail, an open sidebar and a compact contents inspector hold navigation
+and search; article text, code and illustrations stay on quiet satin surfaces.
+The result is an interface that feels present when you need it and fades away
+when you are reading.
+
+It is original work, designed for the web: system fonts, no external assets,
+accessible light and dark modes, and motion that respects your settings.
+[Read the design notes](./guide/docforge-glass.md) for the research, the
+principles and the material recipe.
 
 ## What is in the box
 
@@ -43,7 +60,7 @@ How cache keys, invalidation, verification and safe publication fit together.
 |---|---|
 | Compiler | CommonMark + GFM, frontmatter, deterministic routing, link and anchor checks |
 | Components | Notes, tips, warnings, dangers, tabs, steps, cards, build-time highlighting |
-| Theme | Original responsive design, light/dark/system modes, sticky sidebar and TOC |
+| Theme | DocForge Glass: floating glass navigation, satin content, light/dark/system modes |
 | Search | Local Pagefind index built in-process; lazy, keyboard-driven dialog |
 | Performance | Parallel parsing and rendering, persistent hashes, dependency-aware invalidation |
 | Reliability | Verified output, staged publication with rollback, content-hash cache keys |
@@ -93,6 +110,7 @@ reproducible commands, hardware, versions and raw data.
 - [Command-line interface](./guide/cli.md) — every command, option and exit code.
 - [Markdown and frontmatter](./guide/markdown.md) — authoring rules and routing.
 - [Search](./guide/search.md) — how the Pagefind bundle is built and loaded.
+- [DocForge Glass](./guide/docforge-glass.md) — research, material recipe and a live specimen.
 - [Theming](./guide/theming.md) — design tokens, modes and accessibility.
 - [Deployment](./guide/deployment.md) — static hosting, base paths and CSP.
 - [Diagnostics reference](./reference/diagnostics.md) — stable error codes and fixes.

@@ -27,15 +27,25 @@ jobs:
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
       - uses: rustsec/audit-check@v2.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          # The repository pins 1.93 in rust-toolchain.toml; cargo-audit 0.23
+          # requires newer dependencies, so build the audit tool on stable.
+          RUSTUP_TOOLCHAIN: stable
 
   browser:
     name: Browser, accessibility and screenshot acceptance
-    runs-on: ubuntu-latest
+    # Playwright 1.57 predates Ubuntu 26.04 (the current ubuntu-latest image),
+    # so pin this job to the oldest currently supported Ubuntu runner.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

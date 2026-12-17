@@ -86,6 +86,10 @@ project.
 
 ## Theme
 
+`docforge` ships **DocForge Glass** as its default theme. Its material system,
+responsive layout and tokens are documented in [Theming](theming.md); the
+research and design notes are in [DocForge Glass](docforge-glass.md).
+
 | Key | Default | Rules |
 |---|---|---|
 | `theme.accent` | `"#6366f1"` | 3- or 6-digit hex color, with or without `#`. Normalized to lowercase `#rrggbb`. Link/UI variants are derived to meet WCAG AA against both theme backgrounds. |

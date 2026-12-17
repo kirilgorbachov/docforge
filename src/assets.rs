@@ -31,11 +31,13 @@ impl AssetBundle {
     pub fn build(accent: &str, mode: &str) -> Self {
         let (light, dark) = accessible_accents(accent);
         let light_elevated = accent_for_bg(accent, "#ffffff");
-        let dark_elevated = accent_for_bg(accent, "#14171f");
+        let dark_elevated = accent_for_bg(accent, "#1a243f");
         let overrides = format!(
-            ":root{{--df-accent:{light};--df-accent-strong:{};--df-link:{light};--df-link-hover:{};--df-link-elevated:{light_elevated};--df-accent-contrast:#ffffff}}\n:root[data-theme=\"dark\"]{{--df-accent:{dark};--df-accent-strong:{};--df-link:{dark};--df-link-hover:{};--df-link-elevated:{dark_elevated};--df-accent-contrast:#0e1015}}\nhtml[data-theme-default=\"{mode}\"]{{}}\n",
+            ":root{{--df-accent:{light};--df-accent-strong:{};--df-link:{light};--df-link-hover:{};--df-link-elevated:{light_elevated};--df-accent-contrast:#ffffff}}\n:root[data-theme=\"dark\"]{{--df-accent:{dark};--df-accent-strong:{};--df-link:{dark};--df-link-hover:{};--df-link-elevated:{dark_elevated};--df-accent-contrast:#091022}}\n@media (prefers-color-scheme:dark){{html:not(.js)[data-theme-default=\"system\"]{{--df-accent:{dark};--df-accent-strong:{};--df-link:{dark};--df-link-hover:{};--df-link-elevated:{dark_elevated};--df-accent-contrast:#091022}}}}\nhtml[data-theme-default=\"{mode}\"]{{}}\n",
             shade(&light, 0.12),
             shade(&light, 0.22),
+            tint(&dark, 0.15),
+            tint(&dark, 0.25),
             tint(&dark, 0.15),
             tint(&dark, 0.25),
         );
@@ -135,8 +137,8 @@ fn mix(a: (u8, u8, u8), b: (u8, u8, u8), t: f64) -> (u8, u8, u8) {
 /// text; otherwise it is darkened for light mode or lightened for dark mode.
 pub fn accessible_accents(accent: &str) -> (String, String) {
     (
-        accent_for_bg(accent, "#fbfaf7"),
-        accent_for_bg(accent, "#0e1015"),
+        accent_for_bg(accent, "#f4f5fb"),
+        accent_for_bg(accent, "#070b14"),
     )
 }
 
@@ -184,11 +186,11 @@ mod tests {
         ] {
             let (light, dark) = accessible_accents(raw);
             assert!(
-                contrast_ratio(parse_hex(&light), parse_hex("#fbfaf7")) >= 4.5,
+                contrast_ratio(parse_hex(&light), parse_hex("#f4f5fb")) >= 4.5,
                 "{raw} light -> {light}"
             );
             assert!(
-                contrast_ratio(parse_hex(&dark), parse_hex("#0e1015")) >= 4.5,
+                contrast_ratio(parse_hex(&dark), parse_hex("#070b14")) >= 4.5,
                 "{raw} dark -> {dark}"
             );
         }

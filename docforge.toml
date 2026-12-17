@@ -1,6 +1,10 @@
 [site]
 title = "docforge"
 description = "A Rust-native documentation framework and static compiler for Markdown repositories."
+url = "https://kirilgorbachov.github.io"
+base_path = "/docforge/"
+repository = "https://github.com/kirilgorbachov/docforge"
+edit_url = "https://github.com/kirilgorbachov/docforge/edit/main/docs/{path}"
 language = "en"
 
 [build]
@@ -11,7 +15,7 @@ cache_dir = ".docforge"
 strict = true
 
 [theme]
-accent = "#6366f1"
+accent = "#4655e1"
 logo = "/logo.svg"
 mode = "system"
 

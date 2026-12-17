@@ -352,6 +352,11 @@ pub fn render_page(
     } else {
         "content-layout content-layout--no-toc"
     };
+    let page_class = if meta.route == "/" {
+        "page page--home"
+    } else {
+        "page page--docs"
+    };
     let edit = edit_url(config, meta).map(|url| {
         format!(
             "<a class=\"edit-link\" href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\"><span class=\"icon icon-edit\" aria-hidden=\"true\"></span> Edit this page</a>\n",
@@ -435,7 +440,7 @@ pub fn render_page(
   <link rel="stylesheet" href="{theme_href}">
   <script defer src="{app_href}"></script>
 </head>
-<body>
+<body class="{page_class}">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar" data-topbar>
     <div class="topbar__inner">
@@ -503,6 +508,7 @@ pub fn render_page(
         sidebar = sidebar,
         crumbs = crumbs,
         layout_class = layout_class,
+        page_class = page_class,
         draft_banner = draft_banner,
         title = esc(&meta.title),
         breadcrumb_meta_attr = attr(&breadcrumb_meta),

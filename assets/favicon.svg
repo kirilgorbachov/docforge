@@ -1,16 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="docforge">
   <defs>
-    <linearGradient id="g" x1="8" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8b8cf8"/>
-      <stop offset="1" stop-color="#4f46e5"/>
+    <linearGradient id="df-bg" x1="9" y1="5" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7784ff"/>
+      <stop offset=".48" stop-color="#5362ea"/>
+      <stop offset="1" stop-color="#1a9bb8"/>
     </linearGradient>
-    <linearGradient id="p" x1="20" y1="18" x2="42" y2="48" gradientUnits="userSpaceOnUse">
+    <radialGradient id="df-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18 12) rotate(45) scale(43)">
+      <stop stop-color="#ffffff" stop-opacity=".76"/>
+      <stop offset=".48" stop-color="#ffffff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="df-paper" x1="23" y1="16" x2="43" y2="50" gradientUnits="userSpaceOnUse">
       <stop stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#dfe0ff"/>
+      <stop offset="1" stop-color="#dce6ff"/>
     </linearGradient>
+    <clipPath id="df-clip">
+      <rect x="3" y="3" width="58" height="58" rx="18"/>
+    </clipPath>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="15" fill="#11121a"/>
-  <path d="M13 18.5C13 14.91 15.91 12 19.5 12h25c3.59 0 6.5 2.91 6.5 6.5v20c0 3.59-2.91 6.5-6.5 6.5H34l-7.2 7.2c-1.1 1.1-2.8.32-2.8-1.23V45h-4.5c-3.59 0-6.5-2.91-6.5-6.5v-20Z" fill="url(#g)"/>
-  <path d="M22 21.5h20v4.2H22v-4.2Zm0 8.2h14.5v4.2H22v-4.2Zm0 8.2h20v4.2H22v-4.2Z" fill="url(#p)"/>
-  <path d="M45.5 43.5 48.8 48l5.7-8.3" fill="none" stroke="#ffd8a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="3" width="58" height="58" rx="18" fill="#15204b"/>
+  <g clip-path="url(#df-clip)">
+    <rect x="3" y="3" width="58" height="58" fill="url(#df-bg)"/>
+    <rect x="3" y="3" width="58" height="58" fill="url(#df-glow)"/>
+    <circle cx="50" cy="14" r="12" fill="#8af4ff" fill-opacity=".2"/>
+    <circle cx="12" cy="50" r="18" fill="#4223bd" fill-opacity=".18"/>
+    <path d="M12.8 23.6C14 14.9 20.4 8.9 29.4 7.8" fill="none" stroke="#ffffff" stroke-opacity=".44" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <path d="M20.4 18.1c0-2.5 2-4.5 4.5-4.5h7.3c1.9 0 3.8.8 5.1 2.1l4.6 4.6c1.3 1.3 2.1 3.2 2.1 5.1v18.3c0 2.5-2 4.5-4.5 4.5H24.9c-2.5 0-4.5-2-4.5-4.5V18.1Z" fill="url(#df-paper)"/>
+  <path d="M37.2 14.1v4.9c0 1.8 1.5 3.3 3.3 3.3h4.6L37.2 14.1Z" fill="#bccdff" fill-opacity=".9"/>
+  <path d="M26.4 31.5h12M26.4 36.2h15.3M26.4 41h10.1" fill="none" stroke="#6675c7" stroke-width="1.9" stroke-linecap="round" opacity=".82"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity=".34" stroke-width="1"/>
 </svg>

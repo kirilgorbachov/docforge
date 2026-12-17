@@ -98,6 +98,40 @@
     }
   }
 
+  /* -------------------------------------------------------- glass lens */
+  function initGlassLens() {
+    if (reduceMotion) return;
+    var fine = false;
+    try { fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches; } catch (_) {}
+    if (!fine) return;
+    $$(".topbar__inner, .toc--desktop, .search-dialog__panel, [data-sidebar]").forEach(function (el) {
+      var pending = false;
+      var px = 0;
+      var py = 0;
+      function paint() {
+        pending = false;
+        var box = el.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+        el.style.setProperty("--df-mx", ((px - box.left) / box.width * 100).toFixed(1) + "%");
+        el.style.setProperty("--df-my", ((py - box.top) / box.height * 100).toFixed(1) + "%");
+      }
+      el.addEventListener("pointermove", function (event) {
+        px = event.clientX;
+        py = event.clientY;
+        el.style.setProperty("--df-lens", "calc(var(--df-glass-sheen-opacity) * 1.8)");
+        if (!pending) {
+          pending = true;
+          window.requestAnimationFrame(paint);
+        }
+      }, { passive: true });
+      el.addEventListener("pointerleave", function () {
+        el.style.removeProperty("--df-mx");
+        el.style.removeProperty("--df-my");
+        el.style.removeProperty("--df-lens");
+      });
+    });
+  }
+
   /* -------------------------------------------------------------- nav */
   function initNav() {
     var toggle = $("[data-nav-toggle]");
@@ -715,6 +749,7 @@
 
   function init() {
     initTheme();
+    initGlassLens();
     initNav();
     initSearch();
     initCopy();

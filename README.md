@@ -2,6 +2,8 @@
 
 **A Rust-native documentation framework and static compiler for Markdown repositories.**
 
+**Live documentation:** [kirilgorbachov.github.io/docforge](https://kirilgorbachov.github.io/docforge/)
+
 `docforge` turns Markdown in your repository into a fast, responsive,
 searchable documentation site. It needs one native executable, your docs and an
 optional `docforge.toml` — no Node.js build stack, no hydration runtime, no
@@ -10,6 +12,9 @@ hosted service and no external font/CDN requests.
 This repository contains the complete 0.1.0 MVP, its self-hosted documentation,
 tests, benchmark harness, browser checks, release packaging and measured
 evidence. Start with [the documentation](docs/index.md) or run `docforge dev`.
+
+The default theme is now **DocForge Glass**. Its design research, material
+recipe and live component specimen are in [the DocForge Glass guide](docs/guide/docforge-glass.md).
 
 > **Status:** functional MVP implemented and verified on macOS arm64. The P0
 > completion matrix, measured performance gate results and honest gaps are in
@@ -47,9 +52,11 @@ cargo build --release --locked
 - **Static first.** Production is complete HTML, one content-hashed stylesheet
   and boot/app script, local assets and a bundled Pagefind search index. No
   application server is required at runtime.
-- **Beautiful by default.** An original responsive theme: sticky top bar,
-  focused sidebar, readable article column, sticky TOC, accessible light/dark/
-  system modes with a pre-paint boot script and no theme flash.
+- **Beautiful by default.** DocForge Glass is an original Liquid Glass–inspired
+  theme: floating glass chrome over calm satin content, a Polar pearl light
+  canvas, a Midnight ink dark canvas, concentric shapes, fine-pointer light
+  feedback, and accessible light/dark/system modes with a pre-paint boot script
+  and no theme flash.
 - **Declarative components.** Callouts, tabs (ARIA keyboard controls with a
   readable no-JS fallback), semantic steps, cards, build-time syntax
   highlighting for the common languages, tables, task lists, footnotes and GFM
@@ -315,10 +322,10 @@ the test harness is in `tests/browser/`.
 ## Self-hosted documentation
 
 The [documentation](docs/index.md) is rendered by this compiler and served from
-`dist/` during `docforge preview`. It covers getting started, all components,
-Markdown/routing, configuration, CLI, incremental builds, search, theming,
-deployment and the diagnostics reference. `docforge check --strict` validates
-the docs themselves.
+`dist/` during `docforge preview`. It covers getting started, DocForge Glass and
+its design research, all components, Markdown/routing, configuration, CLI,
+incremental builds, search, theming, deployment and the diagnostics reference.
+`docforge check --strict` validates the docs themselves.
 
 ## Security
 
@@ -377,9 +384,6 @@ are not fully complete and are not hidden:
 - Advanced theming (custom CSS/plugin hooks), i18n/versioned docs, Mermaid,
   MDX/JSX, remote sources and interactive OpenAPI are explicit non-goals or
   post-MVP work.
-- No hosted GitHub Pages deployment was performed from this workstation;
-  workflows are provided and locally validated as YAML/config examples only.
-
 Material departures and rationale: [DECISIONS.md](DECISIONS.md). P0 matrix:
 [COMPLETION.md](COMPLETION.md). Full specification:
 [SPECS.md](SPECS.md).

@@ -9,6 +9,16 @@
 > combobox/listbox sketch was replaced to avoid nested-interactive ARIA). Tests
 > and the accessibility evidence reflect the implemented markup.
 
+> **DocForge Glass (current default):** the renderer also adds `page page--home`
+> to the body on the `/` route and `page page--docs` on every other page. These
+> classes are presentation hooks only: the home class enables the larger hero,
+> decorative prism and bento card layout; it does not change semantic markup.
+> Glass styling is intentionally limited to `.topbar__inner`, the sidebar,
+> `.toc--desktop`, the search sheet and the dev overlay. Cards, callouts, tabs,
+> steps and tables remain satin content surfaces with no backdrop blur. The
+> accessibility modifiers `prefers-reduced-transparency`, `prefers-contrast` and
+> `prefers-reduced-motion` have dedicated token overrides in `theme.css`.
+
 The Rust renderer emits the markup below. `assets/theme.css`, `assets/app.js`,
 `assets/boot.js` and `assets/favicon.svg` implement it. Do not change class
 names or data attributes without updating `src/template.rs` and both sides of
@@ -38,7 +48,7 @@ never open an EventSource.
 ## Body skeleton
 
 ```html
-<body>
+<body class="page page--home">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar" data-topbar>
     <div class="topbar__inner">
@@ -327,6 +337,12 @@ TOC links are `<a class="toc__link" href="#...">`; JS scroll-spy adds
 ## JavaScript behaviour checklist
 
 - Boot: theme resolution + `js` class before paint; no flash.
+- Glass light: `app.js` binds `pointermove` / `pointerleave` on `.topbar__inner`,
+  `.toc--desktop`, `.search-dialog__panel` and `[data-sidebar]` when
+  `(hover: hover) and (pointer: fine)` matches and does not prefer reduced
+  motion. It sets `--df-mx`, `--df-my` and `--df-lens` inline custom properties
+  (no DOM nodes, classes or attributes are added). Without that helper the
+  static glass gradients and rims remain.
 - Theme toggle: cycles preference light → dark → system, persists in
   `localStorage["docforge:theme"]`, updates attributes, `aria-label`, icon
   state (`data-theme-preference` on `<html>`), and follows OS changes when
@@ -367,10 +383,17 @@ TOC links are `<a class="toc__link" href="#...">`; JS scroll-spy adds
   using safe DOM nodes; never `innerHTML` with diagnostics. Overlay is
   dismissible. Do not connect SSE in production.
 - Respect `prefers-reduced-motion`.
+- Respect `prefers-reduced-transparency: reduce` (remove blur and raise chrome
+  opacity) and `prefers-contrast: more` (solid chrome, stronger borders).
 
 ## CSS expectations
 
 - Bundled, original, no external fonts/CDNs/imports. System sans/mono stacks.
+- Default visual language is DocForge Glass: four layers — ambient canvas,
+  glass chrome (topbar/sidebar/TOC/search), satin content and opaque ink code
+  plates. Glass belongs to navigation only; do not stack backdrop blur behind
+  article content, cards, callouts or tabs. The home bento and CSS prism are
+  decorative and hidden or simplified at constrained widths.
 - CSS variables on `:root` and `[data-theme="dark"]` (plus media-query
   fallback for no-JS). Expose brand variables such as `--df-accent`,
   `--df-bg`, `--df-fg`, `--df-muted`, `--df-border`, `--df-surface`,

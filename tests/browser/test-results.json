@@ -1,9 +1,17 @@
 {
-  "generatedAt": "2026-12-17T18:39:05.592Z",
-  "previewUrl": "http://127.0.0.1:59545/",
+  "generatedAt": "2026-12-17T21:10:39.739Z",
+  "previewUrl": "http://127.0.0.1:60740/docforge/",
   "results": [
     {
       "name": "page structure, single H1, active sidebar and metadata",
+      "ok": true
+    },
+    {
+      "name": "DocForge Glass: home hero, bento, glass-only chrome and pointer light",
+      "ok": true
+    },
+    {
+      "name": "DocForge Glass guide: research notes and live specimen render",
       "ok": true
     },
     {
@@ -35,7 +43,11 @@
       "ok": true
     },
     {
-      "name": "accessibility: axe WCAG 2.2 AA on normal page and open search dialog",
+      "name": "accessibility: axe WCAG 2.2 AA on home, glass guide, components and search",
+      "ok": true
+    },
+    {
+      "name": "reduced motion: pointer light, transforms and sheet animation are disabled",
       "ok": true
     },
     {

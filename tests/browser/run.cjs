@@ -138,6 +138,64 @@ async function axe(page, label, allowed = []) {
       assert.equal(await page.locator(".toc--desktop .toc__link").count() >= 5, true);
     });
 
+    await step("DocForge Glass: home hero, bento, glass-only chrome and pointer light", async () => {
+      await page.goto(preview.url, { waitUntil: "load" });
+      assert.equal(await page.locator("body").evaluate((el) => el.classList.contains("page--home")), true);
+      assert.equal(await page.locator(".page--home .cards .card").count(), 5);
+      assert.match(await page.locator(".page-header").evaluate((el) => getComputedStyle(el, "::before").content), /DOCFORGE GLASS/i);
+      assert.notEqual(await page.locator(".page-header").evaluate((el) => getComputedStyle(el, "::after").display), "none", "desktop hero prism should be visible");
+      assert.equal(await page.locator(".page--home .cards").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length), 4, "home bento is four columns at 1440");
+      assert.equal(
+        await page.locator(".page--home .card").first().evaluate((el) => el.getBoundingClientRect().width > el.parentElement.querySelectorAll(".card")[1].getBoundingClientRect().width * 1.8),
+        true,
+        "feature card spans two bento columns",
+      );
+      const chrome = await page.evaluate(() => {
+        const blur = (sel) => getComputedStyle(document.querySelector(sel)).backdropFilter || getComputedStyle(document.querySelector(sel)).webkitBackdropFilter;
+        return {
+          topbar: blur(".topbar__inner"),
+          sidebar: blur(".sidebar"),
+          toc: blur(".toc--desktop"),
+          card: blur(".card"),
+          callout: blur(".callout"),
+        };
+      });
+      assert.match(chrome.topbar, /blur/);
+      assert.match(chrome.sidebar, /blur/);
+      assert.match(chrome.toc, /blur/);
+      assert.equal(chrome.card, "none", "cards stay in the satin content layer");
+      assert.equal(chrome.callout, "none", "callouts stay in the satin content layer");
+
+      const bar = await page.locator(".topbar__inner").boundingBox();
+      await page.mouse.move(bar.x + bar.width * 0.6, bar.y + bar.height / 2);
+      await page.waitForTimeout(80);
+      assert.notEqual(await page.locator(".topbar__inner").evaluate((el) => el.style.getPropertyValue("--df-mx")), "", "pointer light should follow the pointer");
+      await page.mouse.move(720, 650);
+      await page.waitForTimeout(80);
+      assert.equal(await page.locator(".topbar__inner").evaluate((el) => el.style.getPropertyValue("--df-mx")), "", "pointer light should reset off-surface");
+
+      await page.setViewportSize({ width: 320, height: 760 });
+      await page.goto(preview.url, { waitUntil: "load" });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, "no horizontal scroll at 320px");
+      assert.equal(await page.locator(".page--home .cards").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length), 1, "home bento is one column at 320px");
+      assert.equal(await page.locator(".page--home .page-title").evaluate((el) => el.getBoundingClientRect().height > 0), true);
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await page.goto(preview.url + "guide/components/", { waitUntil: "load" });
+    });
+
+    await step("DocForge Glass guide: research notes and live specimen render", async () => {
+      await page.goto(preview.url + "guide/docforge-glass/", { waitUntil: "load" });
+      assert.match(await page.title(), /DocForge Glass/);
+      assert.equal(await page.locator("h1").innerText(), "DocForge Glass");
+      assert.equal(await page.locator(".nav-link.is-active").innerText(), "DocForge Glass");
+      assert.equal(await page.locator(".callout").count() >= 2, true);
+      assert.equal(await page.locator(".tabs").count() >= 1, true);
+      assert.equal(await page.locator(".steps > .step").count() >= 3, true);
+      assert.equal(await page.locator("a.external-link").count() >= 4, true, "primary research links are present");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+      await page.goto(preview.url + "guide/components/", { waitUntil: "load" });
+    });
+
     await step("tabs: click and ArrowRight keyboard activation", async () => {
       const tablist = page.locator(".tabs").first();
       const tabs = tablist.locator('[role="tab"]');
@@ -193,9 +251,12 @@ async function axe(page, label, allowed = []) {
         return first && first.classList.contains("is-active");
       }, { timeout: 15000 });
       const chosenHref = await page.locator(".search-result__link").first().getAttribute("href");
+      const startPath = new URL(page.url()).pathname;
+      const targetPath = new URL(chosenHref, page.url()).pathname;
+      assert.notEqual(targetPath, startPath);
       await page.keyboard.press("Enter");
-      await page.waitForURL((u) => u.pathname !== "/guide/incremental-builds/", { timeout: 8000 });
-      assert.equal(new URL(page.url()).pathname, new URL(chosenHref, page.url()).pathname);
+      await page.waitForURL((u) => u.pathname === targetPath, { timeout: 8000 });
+      assert.equal(new URL(page.url()).pathname, targetPath);
       await page.waitForTimeout(150);
       assert.equal(await page.locator("#search-dialog").evaluate((d) => d.open), false);
       await page.evaluate(() => document.activeElement && document.activeElement.blur());
@@ -237,19 +298,32 @@ async function axe(page, label, allowed = []) {
 
     await step("theme toggle cycles and persists without wrong-theme flash markers", async () => {
       await page.goto(preview.url + "guide/components/", { waitUntil: "load" });
-      const before = await page.evaluate(() => ({ theme: document.documentElement.dataset.theme, pref: document.documentElement.dataset.themePreference, bg: getComputedStyle(document.body).backgroundColor }));
+      const before = await page.evaluate(() => ({
+        theme: document.documentElement.dataset.theme,
+        pref: document.documentElement.dataset.themePreference,
+        htmlBg: getComputedStyle(document.documentElement).backgroundColor,
+      }));
       assert.equal(before.theme, "light");
       await page.locator("[data-theme-toggle]").click();
       await page.waitForFunction(() => document.documentElement.dataset.themePreference === "light");
       await page.locator("[data-theme-toggle]").click();
       await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
-      const dark = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, c: getComputedStyle(document.documentElement).getPropertyValue("--df-bg").trim() }));
-      assert.notEqual(dark.bg, before.bg);
-      assert.equal(dark.c, "#0e1015");
+      const dark = await page.evaluate(() => ({
+        htmlBg: getComputedStyle(document.documentElement).backgroundColor,
+        c: getComputedStyle(document.documentElement).getPropertyValue("--df-bg").trim(),
+      }));
+      assert.notEqual(dark.htmlBg, before.htmlBg);
+      assert.equal(dark.c, "#070b14");
       await page.reload({ waitUntil: "load" });
       assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "dark", "dark preference persists across reload");
       assert.equal(await page.evaluate(() => localStorage.getItem("docforge:theme")), "dark");
+      await page.keyboard.press("Control+K");
+      await page.waitForSelector("#search-dialog[open]");
+      await page.fill("#search-input", "theme");
+      await page.waitForFunction(() => document.querySelectorAll("#search-results .search-result").length > 0, { timeout: 15000 });
+      await page.waitForTimeout(250);
       await page.screenshot({ path: path.join(screenshotDir, "search-theme-dark-1440.png"), fullPage: false });
+      await page.keyboard.press("Escape");
       await page.evaluate(() => localStorage.removeItem("docforge:theme"));
     });
 
@@ -287,26 +361,49 @@ async function axe(page, label, allowed = []) {
       assert.equal(await p.locator(".tabs__panel-title").first().isVisible(), true);
       assert.equal(await p.locator(".copy-button").first().isVisible(), false);
       assert.equal(await p.locator(".copy-fallback").first().isVisible(), true);
-      const bg = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
-      assert.equal(bg, "rgb(14, 16, 21)", "no-JS system dark fallback applies");
+      const bg = await p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+      assert.equal(bg, "rgb(7, 11, 20)", "no-JS system dark fallback applies");
       assert.equal(await p.evaluate(() => document.documentElement.classList.contains("js")), false);
       assert.equal(errs.length, 0);
       await nojs.close();
     });
 
-    await step("accessibility: axe WCAG 2.2 AA on normal page and open search dialog", async () => {
+    await step("accessibility: axe WCAG 2.2 AA on home, glass guide, components and search", async () => {
       await page.goto(preview.url + "guide/components/", { waitUntil: "load" });
       await axe(page, "guide/components light");
       await page.emulateMedia({ colorScheme: "dark" });
       await page.reload({ waitUntil: "load" });
       await axe(page, "guide/components dark");
+      await page.goto(preview.url, { waitUntil: "load" });
+      await axe(page, "home dark");
       await page.emulateMedia({ colorScheme: "light" });
+      await page.goto(preview.url, { waitUntil: "load" });
+      await axe(page, "home light");
+      await page.goto(preview.url + "guide/docforge-glass/", { waitUntil: "load" });
+      await axe(page, "glass guide light");
+      await page.emulateMedia({ colorScheme: "dark" });
       await page.reload({ waitUntil: "load" });
+      await axe(page, "glass guide dark");
+      await page.emulateMedia({ colorScheme: "light" });
+      await page.goto(preview.url + "guide/components/", { waitUntil: "load" });
       await page.keyboard.press("Control+K");
       await page.fill("#search-input", "theme");
       await page.waitForFunction(() => document.querySelectorAll("#search-results .search-result").length >= 2, { timeout: 15000 });
       await axe(page, "search dialog with results");
       await page.keyboard.press("Escape");
+    });
+
+    await step("reduced motion: pointer light, transforms and sheet animation are disabled", async () => {
+      const reduced = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: "light", reducedMotion: "reduce" });
+      const rp = await reduced.newPage();
+      await rp.goto(preview.url, { waitUntil: "load" });
+      assert.equal(await rp.locator(".topbar__inner").evaluate((el) => getComputedStyle(el, "::before").display), "none");
+      assert.equal(await rp.locator(".card").first().evaluate((el) => getComputedStyle(el).transitionDuration.includes("0.001ms") || parseFloat(getComputedStyle(el).transitionDuration) < 0.001), true);
+      const bar = await rp.locator(".topbar__inner").boundingBox();
+      await rp.mouse.move(bar.x + bar.width * 0.6, bar.y + bar.height / 2);
+      await rp.waitForTimeout(80);
+      assert.equal(await rp.locator(".topbar__inner").evaluate((el) => el.style.getPropertyValue("--df-mx")), "", "pointer light helper does not run under reduced motion");
+      await reduced.close();
     });
 
     await step("release screenshots: 390/768/1440 in light and dark", async () => {
@@ -321,12 +418,25 @@ async function axe(page, label, allowed = []) {
           assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `no horizontal scroll at ${width}`);
           await p.screenshot({ path: path.join(screenshotDir, `guide-components-${width}-${scheme}.png`), fullPage: true });
         }
+        await p.setViewportSize({ width: 1440, height: 1000 });
+        await p.goto(preview.url + "guide/docforge-glass/", { waitUntil: "load" });
+        await p.waitForTimeout(250);
+        await p.screenshot({ path: path.join(screenshotDir, `docforge-glass-1440-${scheme}.png`), fullPage: true });
       }
       await p.emulateMedia({ colorScheme: "light" });
+      for (const width of [1440, 768, 390]) {
+        await p.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
+        await p.goto(preview.url, { waitUntil: "load" });
+        await p.waitForTimeout(250);
+        await p.screenshot({ path: path.join(screenshotDir, `home-${width}-light.png`), fullPage: true });
+      }
+      await p.emulateMedia({ colorScheme: "dark" });
       await p.setViewportSize({ width: 1440, height: 1000 });
       await p.goto(preview.url, { waitUntil: "load" });
       await p.waitForTimeout(250);
-      await p.screenshot({ path: path.join(screenshotDir, "home-1440-light.png"), fullPage: true });
+      await p.screenshot({ path: path.join(screenshotDir, "home-1440-dark.png"), fullPage: true });
+      await p.emulateMedia({ colorScheme: "light" });
+      await p.goto(preview.url, { waitUntil: "load" });
       await p.keyboard.press("Control+K");
       await p.fill("#search-input", "cargo install");
       await p.waitForFunction(() => document.querySelectorAll("#search-results .search-result").length > 0, { timeout: 15000 });
