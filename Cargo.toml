@@ -41,7 +41,7 @@ two-face = { version = "0.5.3", default-features = false, features = ["syntect-d
 thiserror = "2.0"
 tokio = { version = "1.45", features = ["rt-multi-thread", "macros", "fs", "io-util", "signal", "sync", "net", "time"] }
 tokio-stream = { version = "0.1", features = ["sync"] }
-toml = "0.8"
+toml = "1.2"
 unicode-normalization = "0.1"
 url = "2.5"
 walkdir = "2.5"
